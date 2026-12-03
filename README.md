@@ -1,2 +1,7 @@
+#Tienda Online-
 # OLVERN
-Este desarrollo web, contiene el html, css y js de una tienda online de ve venta de relojes
+
+Este proyecto es una tienda online de relojes
+
+El desarrollo puede ser utilizado siempre y cuando se cite al autor
+
