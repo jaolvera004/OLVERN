@@ -54,14 +54,123 @@
     <a href="#contacto">Contacto</a>
   </nav>
 
+  <!--=================Sección de Introducción=================-->
+  <!--Hero -->
+  <main>
+<section class="intro" aria-labelledby="intro-title" id="inicio">
+      <h1 class="intro-title" id="intro-title">MORE THAN TIME<br><span>A STATEMENT</span></h1>
+      <p class="intro-description">Descubre cómo potenciar tu estilo</p>
+    </section>
 
+  <!--Sección del hero: video y las dos imágenes-->
+
+   <section class="gallery" id="galeria" aria-label="Galería principal">
+  <!--Aquí va el video y las dos imágenes-->
+
+  <!--  IMAGEN 1-->
+
+    <article class="media-card"> 
+        <!-- Reemplaza trayectoria.jpg por el nombre de tu fotografía. -->
+<img
+          class="media-card__media media-card__image"
+          src="img/img1.jpg"
+          alt="Imagen representativa de la marca Olvern"
+          loading="lazy">
+
+
+
+
+        <div class="media-card__shade" aria-hidden="true"></div>
+
+
+
+
+        <div class="media-card__content">
+          <p class="media-card__number"> 01 / Eleva tu estilo</p>
+          <h2 class="media-card__title">ASESORÍA<br>PERSONALIZADA</h2>
+          <a class="media-card__link" href="#contacto">Contáctanos <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+    <!--VIDEO-->
+
+    <article class="media-card media-cardvideo" data-video-card>
+        <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4  -->
+        <video
+          class="media-card media-card-video"
+          data-hover-video
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="img/olvernvid.mp4"
+          aria-label="Video de presentación">
+          <source src="img/olvernvid.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+
+
+
+
+        <!-- Capa oscura que permite leer el texto sobre el video -->
+        <div class="media-card__shade" aria-hidden="true"></div>
+
+
+
+
+        <!-- Texto que aparece sobre el panel -->
+        <div class="media-card__content">
+          <p class="media-card__number"> 02 / Diseño a tu medida</p>
+          <h2 class="media-card__title">QUIERES<br>UN DISEÑO ÚNICO?</h2>
+          <a class="media-card__link" href="#contacto">CREAR <span aria-hidden="true">↗</span></a>
+        </div>
+
+
+
+
+        <!-- Control visible en pantallas táctiles y accesible con teclado -->
+        <button class="video-toggle" type="button" data-video-toggle aria-label="Reproducir video" aria-pressed="false">
+          <span class="video-toggle__icon" data-toggle-icon aria-hidden="true">▶</span>
+          <span class="video-toggle__text" data-toggle-text>Reproducir video</span>
+        </button>
+      </article>
+
+      <!--  IMAGEN 2-->
+
+       <article class="media-card">
+        <!-- Reemplaza proyectos.jpg por el nombre de tu fotografía. -->
+        <img
+          class="media-card__media media-card__image"
+          src="img/modelos.jpg"
+          alt="Fotografía que representa nuestros modelos"
+          loading="lazy">
+
+
+
+
+        <div class="media-card__shade" aria-hidden="true"></div>
+
+
+
+
+        <div class="media-card__content">
+          <p class="media-card__number">03 / MODELOS</p>
+          <h2 class="media-card__title">RELOJES QUE DESTACAN<br>TU ELEGANCIA</h2>
+          <a class="media-card__link" href="#contacto">Ver modelos <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+
+
+
+
+      </section>
+
+
+    </main>
+
+    <script src="js/script.js"></script>
 </body>
-
-
-
-
-
-
 
 
 
