@@ -10,7 +10,9 @@
   <title>OLVERN</title>
 
   <!--Enlaces para el tipo de letra--> 
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!----ENLACES PARA EL ESTILO DE LOS ICONOS---->
 <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -164,9 +166,42 @@
         </div>
       </article>
 
-
-
       </section>
+
+      <!--SECCIÓN PARA SELECCIONAR LOS PRODUCTOS-->
+
+      <div class="category-bar" role="tablist" aria-label="Categorías de productos">
+        <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
+          <i class="fa-solid fa-utensils" aria-hidden="true"></i> Todos
+        </button>
+        <button class="category-pill" type="button" data-category="relojes-de-hombre" role="tab" aria-selected="false">
+          <i class="fa-solid fa-user-tie" aria-hidden="true"></i> Relojes de Hombre
+        </button>
+        <button class="category-pill" type="button" data-category="relojes-de-mujer" role="tab" aria-selected="false">
+          <i class="fa-solid fa-crown" aria-hidden="true"></i> Relojes de Mujer
+        </button>
+        <button class="category-pill" type="button" data-category="relojes-de-lujo" role="tab" aria-selected="false">
+          <i class="fa-solid fa-gem" aria-hidden="true"></i> Relojes de Lujo
+        </button>
+      </div>
+
+      <!--Sección para el carrito de compras-->
+
+      <!--Sección para las promociones, ofertas o noticias-->
+
+      <section id="contacto" class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>¡Explora nuestras promociones!</h2>
+          <p>Descubre nuevas colecciones, diseños exclusivos, promociones especiales e inspiración para tu nuevo estilo.</p>
+        </div>
+        <form id="subscribeForm" class="subscribe-form" novalidate>
+          <input id="email" type="email" placeholder="Tu correo electrónico" required />
+          <button class="btn-promo" type="submit">Descubrir</button>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+      </div>
+    </section>
 
 
     </main>
@@ -177,7 +212,7 @@
     <div class="container footer-grid">
     <!-- Logo -->
     <div class="footer-logo">
-      <img src="img/logoolvern.png" alt="logo-OLVERN" width="99" height="99"/>
+      <img src="img/logoolvern.png" alt="logo-OLVERN" width="99*" height="99"/>
     </div>
 
 

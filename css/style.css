@@ -420,6 +420,104 @@ body {
   display: inline-flex;
 }
 
+/*----configuracion de la barra para seleccionar los productos---*/
+
+.category-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  margin-bottom: 2.5rem;
+  background: #15181D;
+  border: 1px solid #353B44;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #C5C9CE;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+
+.category-pill:hover {
+  background: #292E35;
+}
+
+
+.category-pill.is-active {
+  background: #C5C9CE;
+  color: #08090B;
+}
+
+/*---------Promociones, ofertas, noticias, etc--------*/
+.newsletter {
+  padding: 2rem 0;
+  background: linear-gradient(
+    90deg,
+    #191D23 0%,
+    #08090B 100%
+  );
+  color: #F2F0EB;
+}
+
+.newsletter-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.subscribe-form input {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #353B44;
+  outline: none;
+  background-color: #15181D;
+  color: #F2F0EB;
+}
+
+.subscribe-form input::placeholder {
+  color: #9299A3;
+}
+
+.form-message {
+  margin-top: 0.6rem;
+  color: #C5C9CE;
+}
+
+.btn-promo {
+  background: #C5C9CE;
+  color: #08090B;
+  border-radius:8px;
+  border:none;
+  display:inline-block;
+  padding:0.75rem 1.5rem;
+  font-size:0.875rem;
+  font-weight:380rem;
+}
+
+
 
 /* === FOOTER === */
 .footer-OLVERN {
@@ -531,14 +629,37 @@ body {
 }
 
 
-
+/* === RESPONSIVE === */
 @media (max-width: 768px) {
-  .footer-grid {
-    flex-direction:column;
-    text-align:center;
-    align-items:center;
-  }
-}
+    .main-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .media-card {
+        height: 480px;
+    }
+
+    .intro-title {
+        letter-spacing: -2px;
+    }
+
+    .intro-description {
+        font-size: 16px;
+    }
+
+    .footer-grid {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
 
 
 
@@ -551,3 +672,4 @@ body {
   .footer-col h4 {
     margin-bottom:0.3rem;
   }
+}
