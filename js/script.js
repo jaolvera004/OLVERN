@@ -187,3 +187,78 @@ videoCards.forEach((card) => {
     }
   });
 });
+
+//Catálogo de relojes Olvern//
+
+const productosolvern = [
+    {
+      id: 1,
+      nombre: "OLVERN STERLING",
+      categoria: "relojes-de-caballero",
+      image: "img/sterling.jpg",
+      etiqueta: "Caballero",
+      descripcion: "Un símbolo de elegancia atemporal. Su esfera negra y acabado en acero plateado crean una combinación sofisticada, ideal para quienes aprecian la distinción en cada detalle.",
+      precio: 2500
+    },
+    {
+      id: 2,
+      nombre: "OLVERN REGENT",
+      categoria: "relojes-de-caballero",
+      image: "img/regent.jpg",
+      etiqueta: "Caballero",
+      descripcion: "Diseñado para destacar. Su combinación de esfera negra, detalles en oro rosa y estética cronográfica representa poder, precisión y sofisticación contemporánea.",
+      precio: 2800
+    },
+    {
+      id: 3,
+      nombre: "OLVERN AURELIUS",
+      categoria: "relojes-de-caballero",
+      image: "img/aurelius.jpg",
+      etiqueta: "Caballero",
+      descripcion: "Una expresión de maestría relojera. Su caja geométrica, correa de cuero negro y mecanismo visible combinan tradición artesanal con una presencia moderna y distinguida.",
+      precio: 3000  
+    },
+    {
+      id: 4,
+      nombre: "OLVERN VANGUARD",
+      categoria: "relojes-de-caballero",
+      image: "img/vanguard.jpeg",
+      etiqueta: "Caballero",
+      descripcion: "Un reloj de carácter imponente, con caja octagonal de acero inoxidable, esfera negra texturizada y cronógrafo de tres subesferas. Diseñado para destacar con personalidad y sofisticación.",
+      precio: 3200
+    },
+    {
+      id: 5,
+      nombre: "OLVERN NOCTIS",
+      categoria: "relojes-de-caballero",
+      image: "img/noctis.jpeg",
+      etiqueta: "Caballero",
+      descripcion: "Una pieza de elegancia atemporal que combina una esfera negra minimalista, indicador de fase lunar y correa de piel genuina de estilo cocodrilo. Ideal para quienes aprecian los detalles discretos.",
+      precio: 2800
+    },
+    {
+      id: 6,
+      nombre: "OLVERN IMPERIAL",
+      categoria: "relojes-de-caballero",
+      image: "img/imperial.jpeg",
+      etiqueta: "Caballero",
+      descripcion: "Una expresión de distinción y refinamiento. Su caja rectangular, números romanos, pequeño segundero y correa de piel negra crean una estética clásica inspirada en la alta relojería.",
+      precio: 3500
+    },
+    {
+      id: 7,
+      nombre: "Limonada de Coco",
+      categoria: "bebidas",
+      etiqueta: "Bebidas",
+      descripcion: "Refrescante limonada natural cremosa preparada al momento.",
+      precio: 60
+    },
+    {
+      id: 8,
+      nombre: "Malteada de Vainilla",
+      categoria: "bebidas",
+      etiqueta: "Bebidas",
+      descripcion: "Helado artesanal batido con crema chantilly.",
+      precio: 85
+    }
+  ];
