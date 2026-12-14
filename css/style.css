@@ -1,25 +1,26 @@
 /*===================================================================*/
-/* Jose Antonio Olvera Delgado
-/*04/12/2026
-/*==================================================================*/
-/*CONFIGURACIÓN DE ESTILO CSS PARA OLVERN
+/* Jose Antonio Olvera Delgado                                       */
+/* 04/12/2026                                                        */
+/*===================================================================*/
+/* CONFIGURACIÓN DE ESTILO CSS PARA OLVERN                           */
 /*===================================================================*/
 
 /*Reset de los estilos*/
+
 *{
     margin:0;
     padding:0;
+    box-sizing: border-box;
 }
 
 html { 
     scroll-behavior: smooth; 
 }
 
-
-
-
 /*Paleta de colores de mi diseño*/
-
+/* CORRECCIÓN: el CSS usaba variables que no existían (--amarillo, --azul, --cream,
+   --verde, --VINO, --OBSCURO, --BLANCO, --QUEMADO, --Menu, --page-gutter, etc.).
+   Eso hacía que carrito y tarjetas no tuvieran color. Ahora todas salen de tu paleta. */
 :root{
     --fondo: #08090B;
     --fondo2: #15181D;
@@ -27,9 +28,15 @@ html {
     --texto: #F2F0EB;
     --texto2: #9299A3;
 
+    /* Colores extra que combinan con tu paleta (el dorado ya lo usabas en el footer) */
+    --acento: #B5A17D;
+    --borde: #353B44;
+    --rojo: #E57373;
 
-
-
+    /* Variables que usaba el CSS y no estaban definidas */
+    --page-gutter: clamp(16px, 4vw, 48px);
+    --color-muted: var(--texto2);
+    --color-panel: var(--fondo2);
 }
 
 /*Estilos PAGINA PRINCIPAL*/
@@ -43,7 +50,8 @@ body {
 
 .container { 
     width: min(1100px, calc(100% - 2rem));
-     margin: 0 auto; }
+    margin: 0 auto; 
+}
 
 /*Encabezado y Logo imagen*/
 
@@ -66,14 +74,12 @@ body {
     gap: 1.5rem;
 }
 
-
 /*logo-IMAGEN */
 .logo-olvern{
   display: inline-flex;
   align-items: center;
   flex-shrink: 0; /* Evita que el menú aplaste el logo */
 }
-
 
 .logo-olvern img {
   height: 80px;       /* Ajusta entre 40px y 60px según el diseño de tu logo */
@@ -82,14 +88,11 @@ body {
   object-fit: contain;
 }
 
-
-
 .main-nav {
   display: flex;
   align-items: center;
   gap: 20px;
 }
-
 
 .main-nav__link {
   color: var(--texto);
@@ -97,13 +100,20 @@ body {
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
+  text-decoration: none; /* CORRECCIÓN: quita el subrayado de los enlaces */
   transition: color 250ms ease;
 }
 
-
 .main-nav__link:hover,
 .main-nav__link:focus-visible {
-  color: #ffffff;
+  color: var(--acento);
+}
+
+/* CORRECCIÓN: faltaba este contenedor (carrito + menú hamburguesa) */
+.header-carry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 /*configuracion carro de compras*/
@@ -113,35 +123,35 @@ body {
   gap: 0.5rem;
   padding: 0.55rem 1rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 248, 225, 0.35);
-  background: var(--amarillo);
-  color: var(--azul);
+  border: 1px solid var(--titulo);
+  background: var(--titulo);   /* antes var(--amarillo), no existía */
+  color: var(--fondo);         /* antes var(--azul), no existía */
+  font-family: inherit;
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
   transition: transform 200ms ease, background-color 200ms ease;
 }
 
-
-.cart-trigger:hover {
+.cart-trigger:hover,
+.cart-trigger:focus-visible {
   transform: translateY(-1px);
-  background: #212955;
+  background: var(--acento);
+  border-color: var(--acento);
 }
-
 
 .cart-trigger__count {
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
   border-radius: 999px;
-  background: #8A9597;
-  color: var(--cream);
+  background: var(--fondo);    /* antes #8A9597 con var(--cream) inexistente */
+  color: var(--texto);
   font-size: 0.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
-
 
 /* Botón hamburguesa: se muestra solo en móvil. */
 .menu-toggle {
@@ -158,7 +168,6 @@ body {
   cursor: pointer;
 }
 
-
 .menu-toggle__line {
   width: 16px;
   height: 1px;
@@ -166,16 +175,13 @@ body {
   transition: transform 200ms ease;
 }
 
-
 .menu-toggle.is-open .menu-toggle__line:first-child {
   transform: translateY(3px) rotate(45deg);
 }
 
-
 .menu-toggle.is-open .menu-toggle__line:last-child {
   transform: translateY(-3px) rotate(-45deg);
 }
-
 
 .mobile-nav {
   position: absolute;
@@ -191,26 +197,22 @@ body {
   gap: 18px;
 }
 
-
 .mobile-nav[hidden] {
   display: none;
 }
-
 
 .mobile-nav a {
   color: #ffffff;
   font-size: 11px;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  text-decoration: none;
 }
 
 .intro {
   padding: clamp(48px, 8vh, 90px) var(--page-gutter) 38px;
   text-align: center;
 }
-
-
-
 
 .intro-eyebrow,
 .contact-eyebrow {
@@ -221,32 +223,22 @@ body {
   letter-spacing: 4px;
 }
 
-
-
-
 .intro-title {
   font-size: clamp(38px, 6vw, 78px);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -3px;
-  
 }
-
-
-
 
 .intro-title span {
   color: #777777;
 }
 
-
-
-
 .intro-description {
   max-width: 520px;
   margin: 20px auto 0;
-  color: var(--verde);
-  font-size: 12px;
+  color: var(--texto2);   /* antes var(--verde), no existía */
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -260,7 +252,6 @@ body {
   display: block;
 }
 
-
 .gallery {
   width: 100%;
   padding: 0 var(--page-gutter);
@@ -271,7 +262,6 @@ body {
   align-items: stretch;
 }
 
-
 /* Cada tarjeta funciona como una ventana visual. */
 .media-card {
   min-width: 0;
@@ -281,7 +271,6 @@ body {
   isolation: isolate;
   background: var(--color-panel);
 }
-
 
 /* Imagen o video ocupan todo el espacio de la tarjeta. */
 .media-card__media {
@@ -300,7 +289,6 @@ body {
     transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-
 /* Capa gris/negra encima de la fotografía para crear el aspecto cinematográfico. */
 .media-card__shade {
   position: absolute;
@@ -317,7 +305,6 @@ body {
   transition: opacity 600ms ease;
 }
 
-
 /* Texto y enlaces se sitúan por encima de la capa oscura. */
 .media-card__content {
   position: absolute;
@@ -328,7 +315,6 @@ body {
   transition: transform 500ms ease;
 }
 
-
 .media-card__number {
   margin-bottom: 14px;
   color: #d0d0d0;
@@ -337,7 +323,6 @@ body {
   letter-spacing: 2.5px;
 }
 
-
 .media-card__title {
   color: #ffffff;
   font-size: clamp(21px, 2.2vw, 35px);
@@ -345,7 +330,6 @@ body {
   line-height: 1.05;
   letter-spacing: -1px;
 }
-
 
 .media-card__link {
   width: fit-content;
@@ -360,9 +344,9 @@ body {
   font-weight: 600;
   letter-spacing: 1.8px;
   text-transform: uppercase;
+  text-decoration: none;
   transition: gap 250ms ease, border-color 250ms ease;
 }
-
 
 .media-card__link:hover,
 .media-card__link:focus-visible {
@@ -370,12 +354,10 @@ body {
   border-color: #ffffff;
 }
 
-
 .media-card__link span {
   font-size: 16px;
   line-height: 0.8;
 }
-
 
 /* ---------------------------------------------------------
   EFECTO HOVER: RECUPERAR COLOR Y ACERCAR LA IMAGEN
@@ -387,19 +369,16 @@ body {
   transform: scale(1.07);
 }
 
-
 .media-card:hover .media-card__shade,
 .media-card:focus-within .media-card__shade,
 .media-card.is-playing .media-card__shade {
   opacity: 0.72;
 }
 
-
 .media-card:hover .media-card__content,
 .media-card:focus-within .media-card__content {
   transform: translateY(-5px);
 }
-
 
 /* =========================================================
    BOTÓN DE REPRODUCCIÓN DEL VIDEO
@@ -423,17 +402,14 @@ body {
   transition: background 200ms ease;
 }
 
-
 .video-toggle:hover,
 .video-toggle:focus-visible {
   background: rgba(0, 0, 0, 0.75);
 }
 
-
 .video-toggle__icon {
   font-size: 10px;
 }
-
 
 .video-toggle__text {
   font-size: 9px;
@@ -442,7 +418,6 @@ body {
   text-transform: uppercase;
 }
 
-
 /* En equipos que no tienen hover, el botón se muestra siempre. */
 @media (hover: none), (pointer: coarse) {
   .video-toggle {
@@ -450,9 +425,9 @@ body {
   }
 }
 
-
 /* También se muestra al navegar con teclado. */
-.media-card-video:focus-within .video-toggle {
+
+.media-cardvideo:focus-within .video-toggle {
   display: inline-flex;
 }
 
@@ -465,13 +440,13 @@ body {
   gap: 0.75rem;
   flex-wrap: wrap;
   padding: 0.75rem;
-  margin-bottom: 2.5rem;
+
+  margin: 2.5rem var(--page-gutter);
   background: #15181D;
   border: 1px solid #353B44;
   border-radius: 999px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
 }
-
 
 .category-pill {
   display: inline-flex;
@@ -489,11 +464,9 @@ body {
   transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
 }
 
-
 .category-pill:hover {
   background: #292E35;
 }
-
 
 .category-pill.is-active {
   background: #C5C9CE;
@@ -550,19 +523,29 @@ body {
   display:inline-block;
   padding:0.75rem 1.5rem;
   font-size:0.875rem;
-  font-weight:380rem;
+  font-weight: 600;      
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
+.btn-promo:hover{
+  background: var(--acento);  
+  color: var(--fondo);         
+}
 
 /*=== CARRO DE COMPRAS ===*/
 
+/* Fondo oscuro que cubre la página cuando el carrito está abierto */
 .cart-olvern {
   position: fixed;
   inset: 0;
-  background: rgba(0, 22, 38, 0.55);
+  background: rgba(8, 9, 11, 0.7);
   z-index: 40;
 }
 
+.cart-olvern[hidden] {
+  display: none;
+}
 
 .cart-drawer {
   position: fixed;
@@ -570,39 +553,44 @@ body {
   right: 0;
   width: min(100%, 380px);
   height: 100vh;
-  background: #ffffff;
+  background: var(--fondo2); 
+  color: var(--texto);
   z-index: 50;
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform 300ms ease;
-  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  
+  visibility: hidden;
+  transition: transform 300ms ease, visibility 300ms ease;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.35);
 }
-
 
 .cart-drawer.is-open {
   transform: translateX(0);
+  visibility: visible;
 }
-
 
 .cart-olvern-header {
   padding: 1.25rem 1.5rem;
-  background: var(--azul);
-  color: var(--cream);
+  background: var(--fondo);     /* antes var(--azul) */
+  color: var(--texto);          /* antes var(--cream) */
+  border-bottom: 1px solid var(--borde);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-
 .cart-close {
   background: transparent;
   border: none;
-  color: var(--cream);
+  color: var(--texto);
   font-size: 1.25rem;
   cursor: pointer;
 }
 
+.cart-close:hover {
+  color: var(--acento);
+}
 
 .cart-olvern-body {
   flex: 1;
@@ -613,14 +601,12 @@ body {
   gap: 1rem;
 }
 
-
 .cart-empty {
   text-align: center;
-  color: #6b7280;
+  color: var(--texto2);
   margin-top: 2rem;
   font-size: 0.92rem;
 }
-
 
 .cart-item {
   display: flex;
@@ -628,21 +614,18 @@ body {
   justify-content: space-between;
   gap: 0.75rem;
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(0, 55, 96, 0.1);
+  border-bottom: 1px solid var(--borde);
 }
-
 
 .cart-item__info h4 {
   font-size: 0.95rem;
-  color: var(--azul);
+  color: var(--texto);
 }
-
 
 .cart-item__info p {
   font-size: 0.82rem;
-  color: #6b7280;
+  color: var(--texto2);
 }
-
 
 .cart-item__controls {
   display: flex;
@@ -650,25 +633,27 @@ body {
   gap: 0.45rem;
 }
 
-
 .qty-btn {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 55, 96, 0.25);
-  background: var(--cream);
-  color: var(--azul);
+  border: 1px solid var(--borde);
+  background: var(--fondo);
+  color: var(--texto);
   font-weight: 700;
   cursor: pointer;
 }
 
+.qty-btn:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+}
 
 .cart-olvern-footer {
   padding: 1.25rem 1.5rem;
-  border-top: 1px solid rgba(0, 55, 96, 0.12);
-  background: var(--cream);
+  border-top: 1px solid var(--borde);
+  background: var(--fondo);
 }
-
 
 .cart-total-row {
   display: flex;
@@ -678,13 +663,11 @@ body {
   margin-bottom: 1rem;
 }
 
-
 .cart-footer-actions {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 0.65rem;
 }
-
 
 .btn-primary,
 .btn-secondary {
@@ -695,21 +678,27 @@ body {
   font-size: 0.88rem;
   cursor: pointer;
   border: none;
+  transition: background-color 200ms ease, color 200ms ease;
 }
-
 
 .btn-primary {
-  background: var(--azul);
-  color: var(--cream);
+  background: var(--titulo);
+  color: var(--fondo);
 }
 
+.btn-primary:hover {
+  background: var(--acento);
+}
 
 .btn-secondary {
-  background: #ffffff;
-  color: var(--azul);
-  border: 1px solid rgba(0, 55, 96, 0.25);
+  background: transparent;
+  color: var(--titulo);
+  border: 1px solid var(--borde);
 }
 
+.btn-secondary:hover {
+  background: #292E35;
+}
 
 /* === FOOTER === */
 .footer-OLVERN {
@@ -717,9 +706,9 @@ body {
   color: #9299A3;
   padding: 2rem 0 1rem;
   margin-top: 4rem;
-  font-family: "Indie Flower", 'cursive';
+  /* CORRECCIÓN: "Indie Flower" no estaba cargada en el HTML; se usa tu tipografía */
+  font-family: "Schibsted Grotesk", sans-serif;
 }
-
 
 .footer-grid {
   display: flex;
@@ -731,19 +720,16 @@ body {
   border-bottom: 1px solid #353B44;
 }
 
-
 .footer-logo img {
   max-width: 180px;
   filter: drop-shadow(0 0 5px rgba(197, 201, 206, 0.15));
 }
-
 
 .footer-links {
   display: flex;
   flex-wrap: wrap;
   gap: 3rem;
 }
-
 
 .footer-col h4 {
   font-size: 0.85rem;
@@ -754,18 +740,15 @@ body {
   text-transform: uppercase;
 }
 
-
 .footer-col ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-
 .footer-col li {
   margin-bottom: 0.3rem;
 }
-
 
 .footer-col a {
   color: #9299A3;
@@ -773,23 +756,19 @@ body {
   transition: color 0.2s;
 }
 
-
 .footer-col a:hover {
   color: #B5A17D;
 }
 
-
 .footer-social {
   padding: 1.5rem 0;
 }
-
 
 .social-icons {
   display: flex;
   justify-content: center;
   gap: 1.2rem;
 }
-
 
 .social-icons a {
   color: #C5C9CE;
@@ -800,9 +779,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
   transition: all 0.25s ease;
 }
-
 
 .social-icons a:hover {
   border-color: #B5A17D;
@@ -811,7 +790,6 @@ body {
   transform: scale(1.05);
 }
 
-
 .footer-bottom {
   border-top: 1px solid #353B44;
   text-align: center;
@@ -819,7 +797,6 @@ body {
   font-size: 0.85rem;
   color: #9299A3;
 }
-
 
 /* === RESPONSIVE === */
 @media (max-width: 768px) {
@@ -847,21 +824,171 @@ body {
         font-size: 16px;
     }
 
+    .category-bar {
+        border-radius: 24px;
+    }
+
     .footer-grid {
         flex-direction: column;
         text-align: center;
         align-items: center;
     }
 
-
-
-
-  .footer-links {
-    align-items:center;
-    gap:1.5rem;
-  }
+    .footer-links {
+        align-items:center;
+        justify-content: center;
+        gap:1.5rem;
+    }
   
-  .footer-col h4 {
-    margin-bottom:0.3rem;
-  }
+    .footer-col h4 {
+        margin-bottom:0.3rem;
+    }
+}
+
+/* En pantallas muy pequeñas se oculta la palabra "Carrito" y queda solo el icono */
+@media (max-width: 420px) {
+    .cart-trigger__label {
+        display: none;
+    }
+}
+
+/*=== CUADRÍCULA Y TARJETAS DE PRODUCTOS ===*/
+
+.olvern-grid{
+    width: min(1100px, calc(100% - 2rem));
+    margin: 0 auto 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 1.5rem;
+}
+
+/* CORRECCIÓN: las tarjetas eran blancas y usaban variables inexistentes
+   (--OBSCURO, --VINO, --BLANCO, --QUEMADO, --Menu). Ahora usan tu paleta oscura. */
+.product-card {
+  background: var(--fondo2);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+}
+
+.product-card__img-wrap {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: var(--fondo);
+  overflow: hidden;
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--acento);
+  color: var(--fondo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.product-card__body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.product-card__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.product-card__desc {
+  font-size: 0.85rem;
+  color: var(--texto2);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.product-card__footer {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.product-card__price {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--acento);
+}
+
+.btn-add-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--titulo);
+  color: var(--fondo);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.btn-add-cart:hover {
+  background: var(--acento);
+  color: var(--fondo);
+}
+
+/* Miniatura y botón eliminar dentro del carrito */
+.cart-item__thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--fondo);
+}
+
+.cart-item__info {
+  flex: 1;
+}
+
+.cart-remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--rojo);
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 6px;
+  transition: background-color 180ms ease;
+}
+
+.cart-remove-btn:hover {
+  background: rgba(229, 115, 115, 0.15);
 }

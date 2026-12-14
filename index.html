@@ -11,57 +11,55 @@
 
   <!--Enlaces para el tipo de letra--> 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <!----ENLACES PARA EL ESTILO DE LOS ICONOS---->
-<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
   <!--Enlaces para el Estilo, es decir el style.css--> 
   <link rel="stylesheet" href="css/style.css">
 
-  
 </head>
 
 <!--=============== INICIO DEL BODY ===============-->
 <body>
 
-    <!--Encabezado y la barra de navegación-->
+  <!--Encabezado y la barra de navegación-->
 
-    <header class="site-header" id="inicio-olvern">
-        <!--Aquí va el logo de mi negocio-->
-        <div class="container header-olvern">
+  <header class="site-header" id="inicio-olvern">
+    <!--Aquí va el logo de mi negocio-->
+    <div class="container header-olvern">
       <a href="#inicio" class="logo-olvern">
         <img src="img/logoolvern.png" alt="Logo de OLVERN">
       </a>
-   
 
       <!--Aqui van las opciones de navegación-->
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a class="main-nav__link" href="#inicio">Inicio</a>
-      <a class="main-nav__link" href="#modelos">Modelos</a>
-      <a class="main-nav__link" href="#contacto">Contacto</a>
-    </nav>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="main-nav__link" href="#inicio">Inicio</a>
+        <a class="main-nav__link" href="#modelos">Modelos</a>
+        <a class="main-nav__link" href="#contacto">Contacto</a>
+      </nav>
 
-    <!--icono carrito de compras-->
-    <div class="header-carry">
+      <!--icono carrito de compras-->
+      <div class="header-carry">
 
-      <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Abrir carro de compras">
+        <button class="cart-trigger" id="cart-trigger" type="button"
+          aria-label="Abrir carro de compras"
+          aria-expanded="false"
+          aria-controls="cart-drawer">
           <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
           <span class="cart-trigger__label">Carrito</span>
           <span class="cart-trigger__count" id="cart-count">0</span>
         </button>
 
-
-
-    
-
-    <!-- MODAL para pantallas pequeñas -->
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
-      <span class="menu-toggle__line"></span>
-      <span class="menu-toggle__line"></span>
-    </button>
-    </div>
+        <!-- MODAL para pantallas pequeñas -->
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
     </div>
 
   </header>
@@ -76,33 +74,27 @@
   <!--=================Sección de Introducción=================-->
   <!--Hero -->
   <main>
-<section class="intro" aria-labelledby="intro-title" id="inicio">
+    <section class="intro" aria-labelledby="intro-title" id="inicio">
       <h1 class="intro-title" id="intro-title">MORE THAN TIME<br><span>A STATEMENT</span></h1>
       <p class="intro-description">Descubre cómo potenciar tu estilo</p>
     </section>
 
-  <!--Sección del hero: video y las dos imágenes-->
+    <!--Sección del hero: video y las dos imágenes-->
 
-   <section class="gallery" id="galeria" aria-label="Galería principal">
-  <!--Aquí va el video y las dos imágenes-->
+    <section class="gallery" id="galeria" aria-label="Galería principal">
+      <!--Aquí va el video y las dos imágenes-->
 
-  <!--  IMAGEN 1-->
+      <!--  IMAGEN 1-->
 
-    <article class="media-card"> 
+      <article class="media-card"> 
         <!-- Reemplaza trayectoria.jpg por el nombre de tu fotografía. -->
-<img
+        <img
           class="media-card__media media-card__image"
           src="img/img1.jpg"
           alt="Imagen representativa de la marca Olvern"
           loading="lazy">
 
-
-
-
         <div class="media-card__shade" aria-hidden="true"></div>
-
-
-
 
         <div class="media-card__content">
           <p class="media-card__number"> 01 / Eleva tu estilo</p>
@@ -111,31 +103,27 @@
         </div>
       </article>
 
-    <!--VIDEO-->
+      <!--VIDEO-->
 
-    <article class="media-card media-cardvideo" data-video-card>
+      <article class="media-card media-cardvideo" data-video-card>
         <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4  -->
+        <!-- CORRECCIÓN: el video usa la clase media-card__media (igual que las imágenes)
+             y el poster debe ser una IMAGEN, no un .mp4 -->
         <video
-          class="media-card media-card-video"
+          class="media-card__media media-card-video"
           data-hover-video
           muted
           loop
           playsinline
           preload="metadata"
-          poster="img/olvernvid.mp4"
+          poster="img/img1.jpg"
           aria-label="Video de presentación">
           <source src="img/olvernvid.mp4" type="video/mp4">
           Tu navegador no puede reproducir este video.
         </video>
 
-
-
-
         <!-- Capa oscura que permite leer el texto sobre el video -->
         <div class="media-card__shade" aria-hidden="true"></div>
-
-
-
 
         <!-- Texto que aparece sobre el panel -->
         <div class="media-card__content">
@@ -143,9 +131,6 @@
           <h2 class="media-card__title">QUIERES<br>UN DISEÑO ÚNICO?</h2>
           <a class="media-card__link" href="#contacto">CREAR <span aria-hidden="true">↗</span></a>
         </div>
-
-
-
 
         <!-- Control visible en pantallas táctiles y accesible con teclado -->
         <button class="video-toggle" type="button" data-video-toggle aria-label="Reproducir video" aria-pressed="false">
@@ -156,7 +141,7 @@
 
       <!--  IMAGEN 2-->
 
-       <article class="media-card">
+      <article class="media-card">
         <!-- Reemplaza proyectos.jpg por el nombre de tu fotografía. -->
         <img
           class="media-card__media media-card__image"
@@ -164,50 +149,74 @@
           alt="Fotografía que representa nuestros modelos"
           loading="lazy">
 
-
-
-
         <div class="media-card__shade" aria-hidden="true"></div>
-
-
-
 
         <div class="media-card__content">
           <p class="media-card__number">03 / MODELOS</p>
           <h2 class="media-card__title">RELOJES QUE DESTACAN<br>TU ELEGANCIA</h2>
-          <a class="media-card__link" href="#contacto">Ver modelos <span aria-hidden="true">↗</span></a>
+          <!-- CORRECCIÓN: ahora lleva a la sección de modelos -->
+          <a class="media-card__link" href="#modelos">Ver modelos <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
-      </section>
+    </section>
 
-      <!--SECCIÓN PARA SELECCIONAR LOS PRODUCTOS-->
+    <!--SECCIÓN PARA SELECCIONAR LOS PRODUCTOS-->
+    
 
-      <div class="category-bar" role="tablist" aria-label="Categorías de productos">
-        <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
-          <i class="fa-solid fa-clock" aria-hidden="true"></i> Todos
-        </button>
-        <button class="category-pill" type="button" data-category="relojes-de-caballero" role="tab" aria-selected="false">
-          <i class="fa-solid fa-user-tie" aria-hidden="true"></i> Relojes de Caballero
-        </button>
-        <button class="category-pill" type="button" data-category="relojes-de-dama" role="tab" aria-selected="false">
-          <i class="fa-solid fa-crown" aria-hidden="true"></i> Relojes de Dama
-        </button>
-        <button class="category-pill" type="button" data-category="disenos-exclusivos" role="tab" aria-selected="false">
-          <i class="fa-solid fa-gem" aria-hidden="true"></i> Diseños Exclusivos
+    <div class="category-bar" id="modelos" role="tablist" aria-label="Categorías de productos">
+      <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
+        <i class="fa-solid fa-clock" aria-hidden="true"></i> Todos
+      </button>
+      <button class="category-pill" type="button" data-category="relojes-de-caballero" role="tab" aria-selected="false">
+        <i class="fa-solid fa-user-tie" aria-hidden="true"></i> Relojes de Caballero
+      </button>
+      <button class="category-pill" type="button" data-category="relojes-de-dama" role="tab" aria-selected="false">
+        <i class="fa-solid fa-crown" aria-hidden="true"></i> Relojes de Dama
+      </button>
+      <button class="category-pill" type="button" data-category="disenos-exclusivos" role="tab" aria-selected="false">
+        <i class="fa-solid fa-gem" aria-hidden="true"></i> Diseños Exclusivos
+      </button>
+    </div>
+
+    <!--Sección para el carrito de compras-->
+
+    <div class="olvern-grid" id="olvern-grid">
+    </div>
+
+    <!--========================IMPORTANTE: CARRO DE COMPRAS =======================-->
+    <!-- Fondo oscuro detrás del carrito -->
+    <div class="cart-olvern" id="cart-olvern" hidden></div>
+
+    <!-- Panel lateral (drawer) del carrito de compras -->
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
+      <div class="cart-olvern-header">
+        <h3>Tu Pedido</h3>
+        <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
 
-      <!--Sección para el carrito de compras-->
-
-      <div class="OLVERN-grid" id="OLVERN-grid">
-
-        
+      <div class="cart-olvern-body" id="cart-items">
+        <p class="cart-empty">Tu carrito está vacío. Agrega productos desde el menú.</p>
       </div>
 
-      <!--Sección para las promociones, ofertas o noticias-->
+      <div class="cart-olvern-footer">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <strong id="cart-total">$0 MXN</strong>
+        </div>
+        <div class="cart-footer-actions">
+          <button class="btn-secondary" id="cart-clear" type="button">Vaciar</button>
+          <button class="btn-primary" id="cart-checkout" type="button">Finalizar pedido</button>
+        </div>
+      </div>
+    </aside>
+  
 
-      <section id="contacto" class="newsletter">
+    <!--Sección para las promociones, ofertas o noticias-->
+
+    <section id="contacto" class="newsletter">
       <div class="container newsletter-inner">
         <div>
           <h2>¡Explora nuestras promociones!</h2>
@@ -217,112 +226,70 @@
           <input id="email" type="email" placeholder="Tu correo electrónico" required />
           <button class="btn-promo" type="submit">Descubrir</button>
         </form>
-        <div id="formMessage" class="form-message"></div>
+        <div id="formMessage" class="form-message" aria-live="polite"></div>
       </div>
     </section>
 
+  </main>
 
-    </main>
-
-    <!--========================IMPORTANTE: CARRO DE COMPRAS =======================-->
-    <div class="cart-olvern" id="cart-olvern" hidden></div>
-
-
-  <!-- Panel lateral (drawer) del carrito de compras -->
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
-    <div class="cart-olvern-header">
-      <h3>Tu Pedido</h3>
-      <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito">
-        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-      </button>
-    </div>
-
-
-    <div class="cart-olvern-body" id="cart-items">
-      <p class="cart-empty">Tu carrito está vacío. Agrega productos desde el menú.</p>
-    </div>
-
-
-    <div class="cart-olvern-footer">
-      <div class="cart-total-row">
-        <span>Total</span>
-        <strong id="cart-total">$0 MXN</strong>
-      </div>
-      <div class="cart-footer-actions">
-        <button class="btn-secondary" id="cart-clear" type="button">Vaciar</button>
-        <button class="btn-primary" id="cart-checkout" type="button">Finalizar pedido</button>
-      </div>
-    </div>
-  </aside>
-
-
-     <!-----------SECCCIÓN FOOTER ----------->
-    <footer class="footer-OLVERN">
+  <!-----------SECCCIÓN FOOTER ----------->
+  <footer class="footer-OLVERN">
     <!-----------LOGO DE FOOTER ----------->
     <div class="container footer-grid">
-    <!-- Logo -->
-    <div class="footer-logo">
-      <img src="img/logoolvern.png" alt="logo-OLVERN" width="99*" height="99"/>
-    </div>
-
-
-    <!-- Enlaces -->
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>DESCUBRE</h4>
-        <ul>
-          <li><a href="#">Ultimos lanzamientos</a></li><!--PENDIENTE ENLAZAR CON MIS PRODUCTOS -->
-          <li><a href="#">Esenciales </a></li>
-        </ul>
+      <!-- Logo -->
+      <div class="footer-logo">
+        <!-- CORRECCIÓN: width="99*" no es válido, se cambió a 99 -->
+        <img src="img/logoolvern.png" alt="logo-OLVERN" width="99" height="99"/>
       </div>
 
+      <!-- Enlaces -->
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>DESCUBRE</h4>
+          <ul>
+            <li><a href="#">Ultimos lanzamientos</a></li><!--PENDIENTE ENLAZAR CON MIS PRODUCTOS -->
+            <li><a href="#">Esenciales </a></li>
+          </ul>
+        </div>
 
-      <div class="footer-col">
-        <h4>Nuestras Sucursales</h4>
-        <ul>
-          <li><a href="https://maps.app.goo.gl/MsRVCafQeoPgRCzk6" target="_blank" rel="noopener noreferrer">Santa Fe</a></li>
-          <li><a href="https://www.google.com/maps/place/Plaza+Sat%C3%A9lite/@19.5102564,-99.2440304,15z/data=!3m2!4b1!5s0x85d20327f88f3e45:0x8444550f967773ac!4m6!3m5!1s0x85d20327f3afddf3:0x95f50214869a519a!8m2!3d19.5102567!4d-99.2337307!16s%2Fm%2F080l97b!5m1!1e1" target="_blank" rel="noopener noreferrer">Satelite</a></li>
-        </ul>
-      </div>
+        <div class="footer-col">
+          <h4>Nuestras Sucursales</h4>
+          <ul>
+            <li><a href="https://maps.app.goo.gl/MsRVCafQeoPgRCzk6" target="_blank" rel="noopener noreferrer">Santa Fe</a></li>
+            <li><a href="https://www.google.com/maps/place/Plaza+Sat%C3%A9lite/@19.5102564,-99.2440304,15z/data=!3m2!4b1!5s0x85d20327f88f3e45:0x8444550f967773ac!4m6!3m5!1s0x85d20327f3afddf3:0x95f50214869a519a!8m2!3d19.5102567!4d-99.2337307!16s%2Fm%2F080l97b!5m1!1e1" target="_blank" rel="noopener noreferrer">Satelite</a></li>
+          </ul>
+        </div>
 
-
-      <div class="footer-col">
-        <h4>QUIÉNES SOMOS</h4>
-        <ul>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="#impacto">Nuestro impacto</a></li>
-        </ul>
+        <div class="footer-col">
+          <h4>QUIÉNES SOMOS</h4>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#impacto">Nuestro impacto</a></li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
 
-
-  <!-- Redes sociales -->
-  <div class="footer-social">
-    <div class="container social-icons">
-      <a href="https://www.facebook.com/share/1EegW9HsUx/?mibextid=wwXIfr"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://www.instagram.com/tony_odg?avpt=Nnk0M3Nicm54d2d5&utm_source=qr" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://youtube.com/@joseantonioolveradelgado2893?si=CYrDdiad9txy6xrr" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-     
+    <!-- Redes sociales -->
+    <div class="footer-social">
+      <div class="container social-icons">
+        <a href="https://www.facebook.com/share/1EegW9HsUx/?mibextid=wwXIfr" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/tony_odg?avpt=Nnk0M3Nicm54d2d5&utm_source=qr" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://youtube.com/@joseantonioolveradelgado2893?si=CYrDdiad9txy6xrr" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
     </div>
-  </div>
-<!-- COPYRIGHT DE LA PÁGINA---->
-  <div class="footer-bottom">
+
+    <!-- COPYRIGHT DE LA PÁGINA---->
+    <div class="footer-bottom">
       <div class="container">&copy; <span id="anio"></span> OLVERN</div>
     </div>
 
-    </footer>
+  </footer>
 
-    <!-- ENLACE EL JS DE LOS ICONOS ---->
-    <script src="https://kit.fontawesome.com/a2b5e6b6a7.js" crossorigin="anonymous"></script>
-<!-- ENLACE EXTERNO DEL JS DE MI PÁGINA---->
-<script src="js/script.js"></script>
+  <!-- ENLACE EL JS DE LOS ICONOS ---->
+  <script src="https://kit.fontawesome.com/a2b5e6b6a7.js" crossorigin="anonymous"></script>
+  <!-- ENLACE EXTERNO DEL JS DE MI PÁGINA---->
+  <script src="js/script.js"></script>
+
 </body>
-
-</body>
-
-
-
-
-
 </html>
